@@ -33,7 +33,7 @@ export const workEntries = [
     id: 'sequence',
     kind: 'work',
     title: 'Audit-log sequence bug',
-    line: 'Duplicate IDs traced to a migration, fixed before UAT',
+    line: 'Duplicate IDs traced to a migration, fixed before user testing',
     tag: 'PostgreSQL',
     href: '#sequence',
     keywords: ['postgres', 'postgresql', 'sql', 'database', 'migration', 'bug', 'debugging', 'equifax'],
@@ -42,7 +42,7 @@ export const workEntries = [
     id: 'delivery',
     kind: 'work',
     title: 'Services and front ends',
-    line: 'A validation microservice, a bilingual onboarding flow, Angular 13 to 20',
+    line: 'A validation microservice, a bilingual onboarding flow, an upgrade to Angular 20',
     tag: 'Spring Boot · Angular',
     href: '#delivery',
     keywords: ['java', 'spring', 'boot', 'microservice', 'validation', 'angular', 'typescript', 'forms', 'i18n', 'spanish', 'upgrade', 'accessibility', 'frontend', 'credit', 'equifax'],
@@ -57,9 +57,9 @@ export interface Stat {
 }
 
 export const stats: readonly Stat[] = [
-  { value: '1.1 ms', caption: 'for the slowest 1% of keystrokes on 100,000 documents. It was 2.0 ms. LuxCore.' },
-  { value: '3.4×', caption: 'less index memory, from 387 MB to 114 MB. The saved index is byte-for-byte the same. LuxCore.' },
-  { value: '13.7×', caption: 'faster indexing of a whole drive, from 1,286 to 17,614 files a second. Recall.' },
+  { value: '1.1 ms', caption: 'or less for 99% of keystrokes in LuxCore on 100,000 documents. It was 2.0 ms.' },
+  { value: '3.4×', caption: 'less RAM for a LuxCore index of 30,662 files, from 387 MB to 114 MB.' },
+  { value: '13.7×', caption: 'faster indexing in Recall, from 1,286 to 17,614 files a second, on a drive whose files Windows had already cached.' },
 ];
 
 export interface Role {
@@ -88,16 +88,16 @@ export const employment: Employment = {
     {
       entryId: 'security',
       headline: '27% fewer findings',
-      body: 'On a communications service, I patched dependencies, updated the async code and moved it to a hardened Java image. Vulnerability and tech-debt findings dropped 27%.',
+      body: 'On a communications service, I patched dependencies, updated the async code and moved it to a hardened Java container image. Vulnerability and tech-debt findings dropped 27%.',
     },
     {
       entryId: 'sequence',
       headline: 'Fixed before UAT',
-      body: 'After a Spring Boot upgrade, duplicate-ID errors appeared. I traced them to a database migration that had reset the audit-log sequence, and it was fixed before users saw it.',
+      body: 'After a Spring Boot upgrade, duplicate-ID errors appeared. I traced them to a database migration that had reset the audit-log sequence, and the fix went in before user acceptance testing, or UAT.',
     },
     {
       entryId: 'delivery',
-      headline: 'Core delivery',
+      headline: 'Services and front ends',
       body: 'I built an identifier-validation microservice to replace logic copied across services, and a consumer onboarding flow in Angular, in English and Spanish. I also upgraded an Angular admin portal from v13 to v20 and fixed its accessibility problems.',
     },
   ],
@@ -139,7 +139,7 @@ export const profile = {
   eyebrow: 'Intermediate Software Engineer · Equifax · Thiruvananthapuram',
   headline: 'Software that answers before you finish typing.',
   intro:
-    "At Equifax I build Spring Boot services and Angular front ends for identity and credit workflows. Outside work I wrote a search engine in C++, and I'm building a terminal client for it in Rust. The list on this page is searchable the same way my library searches text, so try a typo.",
+    "At Equifax I build Spring Boot services and Angular front ends for identity and credit workflows. Outside work I wrote LuxCore, a search library in C++, and I'm building Recall in Rust, a terminal code search tool that uses it. The search box on this page allows as many typos as LuxCore does, so try one.",
   description:
     'Steve Thomas is an Intermediate Software Engineer at Equifax who builds Spring Boot services and Angular front ends, and wrote a C++ search library.',
   education: 'B.Tech Computer Science, Mar Baselios College of Engineering and Technology, 2024',

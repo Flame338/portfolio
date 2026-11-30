@@ -25,7 +25,7 @@ git commit -m "Add <title>"
 git push
 ```
 
-A project without a public repo can be a plain folder at the same path. Its page then omits the "shown at" row and the "built from portfolio.md" line.
+A project without a public repo can be a plain folder at the same path. Its page then omits the "built from commit" row and the "built from portfolio.md" line.
 
 `portfolio.md` starts with front matter. The build rejects unknown keys, and a missing or misspelled field stops it with an error that names the file. The body is Markdown. Start it with `##` headings, because the page already has its own `h1`. Headings at that level become the "on this page" list.
 
