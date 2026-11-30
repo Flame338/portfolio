@@ -32,7 +32,7 @@ const toc = headings.filter((heading) => heading.depth === 2);
 const next = nextProject(await getProjects(), slug);
 
 const status = STATUS_LABEL[data.status];
-const lastCommit = meta.lastCommit?.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+const updated = meta.updated?.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 const footerNote = meta.isSubmodule ? `This page is built from portfolio.md in the ${data.title} repo.` : null;
 ---
 
@@ -61,11 +61,11 @@ const footerNote = meta.isSubmodule ? `This page is built from portfolio.md in t
             <dd>{status[0].toUpperCase() + status.slice(1)}</dd>
           </div>
           {
-            meta.lastCommit && lastCommit && (
+            meta.updated && updated && (
               <div class="fact">
-                <dt class="mono">last commit</dt>
+                <dt class="mono">last updated</dt>
                 <dd>
-                  <time datetime={meta.lastCommit.toISOString()}>{lastCommit}</time>
+                  <time datetime={meta.updated.toISOString()}>{updated}</time>
                 </dd>
               </div>
             )

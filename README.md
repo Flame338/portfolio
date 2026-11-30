@@ -25,7 +25,7 @@ git commit -m "Add <title>"
 git push
 ```
 
-A project without a public repo can be a plain folder at the same path. Its page then omits the "built from commit" row and the "built from portfolio.md" line.
+A project without a public repo can be a plain folder at the same path. Its page then omits the "built from commit" row and the "built from portfolio.md" line. Set `updated` in its front matter, or the page shows no date.
 
 `portfolio.md` starts with front matter. The build rejects unknown keys, and a missing or misspelled field stops it with an error that names the file. The body is Markdown. Start it with `##` headings, because the page already has its own `h1`. Headings at that level become the "on this page" list.
 
@@ -38,6 +38,7 @@ A project without a public repo can be a plain folder at the same path. Its page
 | `featured` | no       | `true` gives the project a card. Defaults to `false`.                  |
 | `keywords` | yes      | A list of extra search terms.                                            |
 | `source`   | no       | A URL. Adds a Source button and row.                                     |
+| `updated`  | no       | Plain folders only. The day of the last real work, as `2026-11-02`.      |
 | `numbers`  | no       | Up to three `value` and `caption` pairs for the band under the header.   |
 | `summary`  | yes      | Two or three sentences. Used on the card and as the meta description.    |
 | `cover`    | no       | `src` and `alt`. Shown on the card and under the project header.         |
@@ -46,7 +47,7 @@ A project without a public repo can be a plain folder at the same path. Its page
 
 Quote a `value` that is a bare number, such as `"150"`, so YAML keeps it as text.
 
-The list is sorted by last commit, newest first. A submodule reports the date of its own latest commit and shows the revision it is pinned at. A plain folder reports the last commit that touched it in this repo, so deploys check out full history.
+Featured projects come first, and each group is sorted by the "last updated" date, newest first. A submodule takes that date from its latest commit that changed anything besides `portfolio.md`, so deploys check out full history. It also shows the revision it is pinned at. A plain folder takes the date from `updated`, which you change by hand.
 
 `.github/workflows/update-projects.yml` runs daily, and on demand. It runs `git submodule update --remote`. If a submodule moved, it commits "Update project submodules", pushes, and starts the deploy workflow. With no submodules, or nothing new, it does nothing.
 

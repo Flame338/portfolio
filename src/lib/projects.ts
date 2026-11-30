@@ -10,7 +10,7 @@ let loaded: Promise<LoadedProject[]> | undefined;
 
 export function getProjects(): Promise<LoadedProject[]> {
   loaded ??= getCollection('projects').then((entries) =>
-    sortProjects(entries.map((entry) => ({ slug: entry.id, data: entry.data, meta: readProjectMeta(entry.id), entry }))),
+    sortProjects(entries.map((entry) => ({ slug: entry.id, data: entry.data, meta: readProjectMeta(entry.id, entry.data.updated ?? null), entry }))),
   );
   return loaded;
 }

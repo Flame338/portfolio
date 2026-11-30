@@ -27,6 +27,6 @@ export function projectJsonLd(project: ProjectRecord, url: string, home: string)
     programmingLanguage: data.language,
     author: { '@type': 'Person', name: profile.name, url: home },
     ...(data.source ? { codeRepository: data.source } : {}),
-    ...(meta.lastCommit ? { dateModified: meta.lastCommit.toISOString() } : {}),
+    ...(meta.updated ? { dateModified: meta.updated.toISOString() } : {}),
   };
 }

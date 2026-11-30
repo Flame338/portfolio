@@ -3,6 +3,7 @@ title: Recall
 line: Code search in the terminal, across all my projects
 language: Rust
 status: active
+updated: 2026-11-11
 featured: true
 keywords: [rust, terminal, tui, daemon, watcher, code, search, memory, files]
 source: https://github.com/Flame338/recall-tui

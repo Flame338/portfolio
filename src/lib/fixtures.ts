@@ -1,20 +1,20 @@
 import type { ProjectMeta } from './projectMeta.ts';
 import type { ProjectRecord } from './projectModel.ts';
 
-export const meta = (lastCommit: string | null, isSubmodule = false): ProjectMeta => ({
-  lastCommit: lastCommit ? new Date(lastCommit) : null,
-  revision: isSubmodule && lastCommit ? 'abc1234' : null,
+export const meta = (updated: string | null, isSubmodule = false): ProjectMeta => ({
+  updated: updated ? new Date(updated) : null,
+  revision: isSubmodule && updated ? 'abc1234' : null,
   isSubmodule,
 });
 
 export const project = (
   slug: string,
   title: string,
-  lastCommit: string | null,
+  updated: string | null,
   data: Partial<ProjectRecord['data']> = {},
 ): ProjectRecord => ({
   slug,
-  meta: meta(lastCommit),
+  meta: meta(updated),
   data: {
     title,
     line: `${title} in one line`,

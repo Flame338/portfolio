@@ -6,11 +6,11 @@ import { nextProject, projectEntry, projectHref, projectsIntro, sortProjects } f
 const slugs = (list: readonly { slug: string }[]) => list.map((p) => p.slug);
 
 describe('sortProjects', () => {
-  it('puts the newest commit first and projects with no commit date last, then by title', () => {
+  it('puts the newest date first and undated projects last, then by title', () => {
     assert.deepEqual(slugs(sortProjects(sampleProjects)), ['recall', 'luxcore', 'night-shift-agents', 'te-001']);
   });
 
-  it('breaks ties on the same commit time by title', () => {
+  it('breaks ties on the same date by title', () => {
     const same = '2026-01-01T00:00:00Z';
     const sorted = sortProjects([project('b', 'Beta', same), project('a', 'Alpha', same)]);
     assert.deepEqual(slugs(sorted), ['a', 'b']);

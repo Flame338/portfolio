@@ -17,6 +17,7 @@ export const projectSchema = ({ image }: SchemaContext) =>
     featured: z.boolean().default(false),
     keywords: z.array(z.string().min(1)),
     source: z.url().optional(),
+    updated: z.date().optional(),
     numbers: z
       .array(z.strictObject({ value: z.coerce.string().min(1), caption: z.string().min(1) }))
       .max(3)

@@ -3,6 +3,7 @@ title: TE-001
 line: A Raspberry Pi media player for CD, tape, AirPlay and Bluetooth
 language: Python
 status: in-progress
+updated: 2026-11-16
 featured: false
 keywords: [raspberry, pi, media, player, cd, tape, airplay, bluetooth, hardware, ansible]
 numbers:

@@ -3,6 +3,7 @@ title: Derive
 line: A trainer for data-structure theory, covering the NeetCode 150 interview problems
 language: JavaScript
 status: working
+updated: 2026-11-02
 featured: false
 keywords: [javascript, neetcode, algorithms, data, structures, visualization, trainer, spaced, repetition]
 numbers:

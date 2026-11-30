@@ -3,6 +3,7 @@ title: Night-shift agents
 line: A turn-based game that six scheduled AI agents build
 language: C++ · Godot
 status: paused
+updated: 2026-10-31
 featured: false
 keywords: [cpp, c++, godot, game, agents, ai, linear, tickets, pull, requests, pipeline]
 numbers:

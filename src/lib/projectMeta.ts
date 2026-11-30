@@ -3,7 +3,7 @@ import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 
 export interface ProjectMeta {
-  lastCommit: Date | null;
+  updated: Date | null;
   revision: string | null;
   isSubmodule: boolean;
 }
@@ -22,24 +22,23 @@ const defaultDeps: MetaDeps = {
   git: (args) => execFileSync('git', args, { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], timeout: 15_000 }),
 };
 
-const parseDate = (text: string | undefined): Date | null => {
+const parseDate = (text: string): Date | null => {
   if (!text) return null;
   const date = new Date(text);
   return Number.isNaN(date.getTime()) ? null : date;
 };
 
-export function readProjectMeta(slug: string, deps: MetaDeps = defaultDeps): ProjectMeta {
+export function readProjectMeta(slug: string, recorded: Date | null, deps: MetaDeps = defaultDeps): ProjectMeta {
   const folder = join(deps.root, 'projects', slug);
   const isSubmodule = deps.exists(join(folder, '.git'));
+  // This repository's history of a plain folder only shows edits to the page, so the page records the date.
+  if (!isSubmodule) return { updated: recorded, revision: null, isSubmodule };
+  const log = (...args: string[]) => deps.git(['-C', folder, 'log', '-1', ...args]).trim();
   try {
-    if (isSubmodule) {
-      const [committed, revision] = deps.git(['-C', folder, 'log', '-1', '--format=%cI%n%h']).trim().split(/\r?\n/);
-      const lastCommit = parseDate(committed);
-      return { lastCommit, revision: lastCommit && revision ? revision : null, isSubmodule };
-    }
-    const committed = deps.git(['log', '-1', '--format=%cI', '--', `projects/${slug}`]).trim();
-    return { lastCommit: parseDate(committed), revision: null, isSubmodule };
+    const revision = log('--format=%h') || null;
+    const updated = parseDate(log('--format=%cI', '--', '.', ':(exclude)portfolio.md'));
+    return { updated, revision, isSubmodule };
   } catch {
-    return { lastCommit: null, revision: null, isSubmodule };
+    return { updated: null, revision: null, isSubmodule };
   }
 }
