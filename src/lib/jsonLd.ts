@@ -8,7 +8,7 @@ export function personJsonLd(home: string) {
     name: profile.name,
     url: home,
     email: profile.email,
-    jobTitle: 'Intermediate Software Engineer',
+    jobTitle: 'SDE-II',
     worksFor: { '@type': 'Organization', name: 'Equifax' },
     address: { '@type': 'PostalAddress', addressLocality: 'Thiruvananthapuram', addressCountry: 'IN' },
     alumniOf: 'Mar Baselios College of Engineering and Technology',
