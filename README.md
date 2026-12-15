@@ -6,7 +6,7 @@ A static portfolio built with Astro. The hero is a typo-tolerant search over the
 
 - `npm run dev` starts the dev server.
 - `npm run build` writes the static site to `dist/`.
-- `npm test` runs the unit tests with `node --test`.
+- `npm test` runs the unit tests in `src/` with `node --test`. It names `src/` because the project submodules carry test files of their own.
 - `npx astro check` type-checks the project.
 
 ## Content
