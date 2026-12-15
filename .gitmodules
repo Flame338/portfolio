@@ -1,3 +1,6 @@
 [submodule "projects/luxcore"]
 	path = projects/luxcore
 	url = https://github.com/Flame338/LuxCore
+[submodule "projects/triage"]
+	path = projects/triage
+	url = https://github.com/Flame338/cf_ai_triage
