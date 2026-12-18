@@ -93,7 +93,7 @@ export const employment: Employment = {
     {
       entryId: 'sequence',
       headline: 'Fixed before UAT',
-      body: 'After a Spring Boot upgrade, duplicate-ID errors appeared. I traced them to a database migration that had reset the audit-log sequence, and the fix went in before user acceptance testing, or UAT.',
+      body: 'After a Spring Boot upgrade, duplicate-ID errors appeared. I traced them to a database migration that had reset the audit-log sequence, and the fix went in before user acceptance testing (UAT).',
     },
     {
       entryId: 'delivery',

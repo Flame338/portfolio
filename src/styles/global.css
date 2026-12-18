@@ -1042,6 +1042,45 @@
     }
   }
 
+  /* A panel with an ordered-dither field behind its content (see scripts/dither.ts). */
+  .dithered {
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+  }
+
+  .dither {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    z-index: -1;
+    image-rendering: pixelated;
+    opacity: 0;
+    transition: opacity 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+
+    &[data-ready] {
+      opacity: 1;
+    }
+  }
+
+  /* Tones step evenly from the panel colour to the peak. */
+  .experience-intro {
+    --dither-0: var(--ink);
+    --dither-1: #1d5b47;
+    --dither-2: #2c6a55;
+    --dither-3: #3a7862;
+    --dither-reach: 28rem;
+    --dither-text: clear; /* light text stays on plain ink */
+  }
+
+  .contact-title {
+    --dither-0: var(--paper);
+    --dither-1: #e2e5dc;
+    --dither-2: #d6dcd2;
+    --dither-3: #c9d4c8;
+    --dither-reach: 26rem; /* ink text reads fine over the pale tones */
+  }
+
   .not-found {
     display: grid;
     gap: 1.5rem;

@@ -13,7 +13,7 @@ const lit = litSquares('', entries.length, entries.length);
 <section class="invert" aria-labelledby="numbers-title">
   <div class="mosaic-head mono">
     <p>matches for: <span id="finder-shown">everything</span></p>
-    <p>an illustration, not a count of matches</p>
+    <p>illustration only</p>
   </div>
   <div class="mosaic" data-mosaic aria-hidden="true">
     {lit.map((on) => <span data-lit={on ? '' : undefined} />)}
