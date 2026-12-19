@@ -5,6 +5,7 @@ import { getProjects } from '../lib/projects.ts';
 
 const projects = await getProjects();
 const featured = projects.filter((project) => project.data.featured);
+const others = projects.filter((project) => !project.data.featured);
 const base = import.meta.env.BASE_URL;
 ---
 
@@ -16,62 +17,83 @@ const base = import.meta.env.BASE_URL;
   {
     featured.length > 0 && (
       <ul class="cards">
-        {featured.map(({ slug, data }) => (
-          <li>
-            <article class="card reveal">
-              {data.cover && (
-                <Image
-                  class="cover"
-                  src={data.cover.src}
-                  alt={data.cover.alt}
-                  widths={[480, 720, 1080]}
-                  sizes="(min-width: 50rem) 50vw, 100vw"
-                />
-              )}
-              <div class="meta mono">
-                <span>featured · {data.language}</span>
-                <span>{STATUS_LABEL[data.status]}</span>
-              </div>
-              <h3>{data.title}</h3>
-              <p>{data.summary}</p>
-              <div class="actions">
-                <a class="button button-primary cell hover-paper" href={projectHref(base, slug)}>
-                  Read about it<span class="visually-hidden">: {data.title}</span>
-                </a>
-                {data.source && (
-                  <a class="button cell hover-ink" href={data.source}>
-                    Source<span class="visually-hidden">: {data.title}</span>
-                  </a>
+        {featured.map(({ slug, data }, i) => {
+          // The first featured project leads across the full width, with its numbers beside it.
+          const lead = i === 0 && featured.length > 1 && (data.numbers?.length ?? 0) > 0;
+          return (
+            <li class:list={[lead && 'lead']}>
+              <article class:list={['card reveal', lead && 'card-lead']}>
+                <div class="card-main">
+                  {data.cover && (
+                    <Image
+                      class="cover"
+                      src={data.cover.src}
+                      alt={data.cover.alt}
+                      widths={[480, 720, 1080]}
+                      sizes="(min-width: 50rem) 50vw, 100vw"
+                    />
+                  )}
+                  <div class="meta mono">
+                    <span>featured · {data.language}</span>
+                    <span>{STATUS_LABEL[data.status]}</span>
+                  </div>
+                  <h3>{data.title}</h3>
+                  <p>{data.summary}</p>
+                  <div class="actions">
+                    <a class="button button-primary cell hover-paper" href={projectHref(base, slug)}>
+                      Read about it<span class="visually-hidden">: {data.title}</span>
+                    </a>
+                    {data.source && (
+                      <a class="button cell hover-ink" href={data.source}>
+                        Source<span class="visually-hidden">: {data.title}</span>
+                      </a>
+                    )}
+                    {data.demo && (
+                      <a class="button cell hover-ink" href={data.demo}>
+                        Live demo<span class="visually-hidden">: {data.title}</span>
+                        <span class="button-arrow" aria-hidden="true">↗</span>
+                      </a>
+                    )}
+                  </div>
+                </div>
+                {lead && (
+                  <dl class="card-numbers" aria-label={`${data.title} in numbers`}>
+                    {data.numbers!.map((number) => (
+                      <div>
+                        <dt>{number.value}</dt>
+                        <dd>{number.caption}</dd>
+                      </div>
+                    ))}
+                  </dl>
                 )}
-                {data.demo && (
-                  <a class="button cell hover-ink" href={data.demo}>
-                    Live demo<span class="visually-hidden">: {data.title}</span>
-                  </a>
-                )}
-              </div>
-            </article>
-          </li>
-        ))}
+              </article>
+            </li>
+          );
+        })}
       </ul>
     )
   }
-  <p id="all-projects-label" class="list-head mono">
-    <span>all projects · {projects.length}</span>
-    <span>featured first, then newest</span>
-  </p>
-  <ul class="project-list" aria-labelledby="all-projects-label">
-    {
-      projects.map(({ slug, data }) => (
-        <li>
-          <a class="project-row cell hover-ink" href={projectHref(base, slug)}>
-            <span class="project-title">{data.title}</span>
-            <span class="project-line">{data.line}</span>
-            <span class="project-status mono">{STATUS_LABEL[data.status]}</span>
-            <span class="project-language mono">{data.language}</span>
-            <span class="project-arrow" aria-hidden="true">→</span>
-          </a>
-        </li>
-      ))
-    }
-  </ul>
+  {
+    others.length > 0 && (
+      <>
+        <p id="more-projects-label" class="list-head mono">
+          <span>{featured.length > 0 ? 'more projects' : 'all projects'} · {others.length}</span>
+          <span>newest first</span>
+        </p>
+        <ul class="project-list" aria-labelledby="more-projects-label">
+          {others.map(({ slug, data }) => (
+            <li>
+              <a class="project-row cell hover-ink" href={projectHref(base, slug)}>
+                <span class="project-title">{data.title}</span>
+                <span class="project-line">{data.line}</span>
+                <span class="project-status mono">{STATUS_LABEL[data.status]}</span>
+                <span class="project-language mono">{data.language}</span>
+                <span class="project-arrow" aria-hidden="true">→</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </>
+    )
+  }
 </section>

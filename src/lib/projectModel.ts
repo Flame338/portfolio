@@ -46,6 +46,7 @@ export function projectEntry(project: ProjectRecord, base: string): Entry {
     tag: project.data.language,
     href: projectHref(base, project.slug),
     keywords: project.data.keywords,
+    highlight: project.data.featured,
   };
 }
 
@@ -60,5 +61,5 @@ const NUMBER_WORDS = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven
 export function projectsIntro(featuredCount: number): string {
   const word = NUMBER_WORDS[featuredCount];
   if (featuredCount < 1 || !word) return "Everything I've built.";
-  return `${word} I'd show you first, then the full list.`;
+  return `${word} I'd show you first.`;
 }

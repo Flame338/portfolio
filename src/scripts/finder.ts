@@ -1,19 +1,22 @@
 import { sourceLink, type Corpus } from '../lib/corpus.ts';
 import { clockResolution, formatDuration, matchingKeys } from '../lib/luxSearch.ts';
 import type { LuxIndex } from '../lib/luxcore/index.ts';
-import { litSquares } from '../lib/mosaic.ts';
 import { matchesTokens } from '../lib/search.ts';
 
 const input = document.querySelector<HTMLInputElement>('#finder-input');
 const count = document.querySelector<HTMLElement>('#finder-count');
 const empty = document.querySelector<HTMLElement>('#finder-empty');
-const shown = document.querySelector<HTMLElement>('#finder-shown');
 const demo = document.querySelector<HTMLElement>('#finder-demo');
-const squares = [...document.querySelectorAll<HTMLElement>('[data-mosaic] > span')];
+const foot = document.querySelector<HTMLElement>('#finder-foot');
+const showAll = document.querySelector<HTMLButtonElement>('#finder-all');
 const rows = [...document.querySelectorAll<HTMLElement>('[data-finder-row]')].map((element) => ({
   element,
   tokens: (element.dataset.tokens ?? '').split(' '),
+  highlight: element.hasAttribute('data-highlight'),
 }));
+
+// With nothing typed the list shows only the highlights, until the visitor asks for all of it.
+let expanded = false;
 
 // Until LuxCore has loaded, or if it can't, the plain search in search.ts answers. Both follow the same rules.
 let portfolio: LuxIndex | null = null;
@@ -21,6 +24,7 @@ let source: { corpus: Corpus; index: LuxIndex; resolution: number } | null = nul
 
 const status = demo?.querySelector<HTMLElement>('[data-demo-status]');
 const hitItems = [...(demo?.querySelectorAll<HTMLElement>('[data-demo-hit]') ?? [])];
+const hint = hitItems[0]?.textContent ?? '';
 const start = '\u0002';
 const end = '\u0003';
 
@@ -45,7 +49,8 @@ function showSource(query: string) {
   const size = `LuxCore source · ${corpus.passages.length.toLocaleString('en-US')} passages`;
   if (!query.trim()) {
     setStatus(size);
-    hitItems.forEach((item) => item.replaceChildren());
+    hitItems.forEach((item, i) => item.replaceChildren(i === 0 ? hint : ''));
+    hitItems[0]?.classList.add('finder-hint');
     return;
   }
   // LuxCore completes the word being typed but forgives typos only in finished words,
@@ -57,6 +62,7 @@ function showSource(query: string) {
   const seen = new Set(typing.map((hit) => hit.key));
   const hits = [...typing, ...finished.filter((hit) => !seen.has(hit.key))].slice(0, hitItems.length);
   setStatus(`${size} · ${formatDuration(took, resolution)}`);
+  hitItems[0]?.classList.remove('finder-hint');
   hitItems.forEach((item, i) => {
     const hit = hits[i];
     if (!hit) {
@@ -75,7 +81,7 @@ function showSource(query: string) {
   });
 }
 
-if (input && count && empty && shown) {
+if (input && count && empty) {
   const update = () => {
     let keys: Set<string> | null | undefined;
     try {
@@ -83,16 +89,22 @@ if (input && count && empty && shown) {
     } catch {
       portfolio = null;
     }
+    const typed = input.value.trim() !== '';
+    const compact = !typed && !expanded && rows.some((row) => row.highlight);
     let hits = 0;
-    rows.forEach(({ element, tokens }, i) => {
+    rows.forEach(({ element, tokens, highlight }, i) => {
       const hit = keys === undefined ? matchesTokens(tokens, input.value) : keys === null || keys.has(String(i));
-      element.hidden = !hit;
-      if (hit) hits++;
+      element.hidden = compact ? !highlight : !hit;
+      if (!element.hidden) hits++;
     });
-    count.textContent = `${hits} of ${rows.length} entries`;
+    const engine = portfolio ? 'LuxCore WASM · ' : '';
+    count.textContent = `${engine}${hits} of ${rows.length} entries`;
     empty.hidden = hits > 0;
-    shown.textContent = input.value.trim().toLowerCase() || 'everything';
-    litSquares(input.value, hits, rows.length).forEach((lit, i) => squares[i]?.toggleAttribute('data-lit', lit));
+    if (foot) foot.hidden = typed || !rows.some((row) => row.highlight);
+    if (showAll) {
+      showAll.textContent = expanded ? 'Show highlights' : `Show all ${rows.length}`;
+      showAll.setAttribute('aria-expanded', String(expanded));
+    }
     try {
       showSource(input.value);
     } catch {
@@ -116,6 +128,20 @@ if (input && count && empty && shown) {
       setStatus(portfolio ? 'LuxCore source · not available' : 'LuxCore did not load · plain search');
     }
   };
+
+  showAll?.addEventListener('click', () => {
+    expanded = !expanded;
+    update();
+  });
+
+  // '/' jumps to the search box from anywhere that isn't already taking text.
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== '/' || event.ctrlKey || event.metaKey || event.altKey) return;
+    const target = event.target as HTMLElement | null;
+    if (target?.closest('input, textarea, select, [contenteditable=""], [contenteditable="true"]')) return;
+    event.preventDefault();
+    input.focus();
+  });
 
   input.addEventListener('focus', load, { once: true });
   input.addEventListener('input', update);

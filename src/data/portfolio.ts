@@ -8,6 +8,8 @@ export interface Entry {
   tag: string;
   href: string | null;
   keywords: readonly string[];
+  /** Shown in the search panel before anything is typed. */
+  highlight?: boolean;
 }
 
 export const workEntries = [
@@ -19,6 +21,7 @@ export const workEntries = [
     tag: 'AI tooling',
     href: '#agentic',
     keywords: ['ai', 'agents', 'agentic', 'training', 'tooling', 'equifax', 'jira'],
+    highlight: true,
   },
   {
     id: 'security',
