@@ -403,6 +403,41 @@
     margin: 0;
   }
 
+  /* Fixed at four lines, so nothing moves when LuxCore arrives or the hits change. */
+  .finder-demo {
+    p {
+      margin: 0;
+    }
+
+    p,
+    li {
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    ol {
+      min-block-size: 3lh;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    span {
+      opacity: 0.75;
+    }
+
+    mark {
+      background: none;
+      color: inherit;
+      font-weight: 700;
+    }
+  }
+
   .finder-input {
     inline-size: 100%;
     min-block-size: 3rem;
