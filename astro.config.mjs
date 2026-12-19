@@ -1,5 +1,7 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+import { satteri } from '@astrojs/markdown-satteri';
+import { recordingFrames } from './src/lib/recordingFrames.ts';
 
 const site = process.env.SITE_URL ?? 'https://flame338.github.io';
 const base = process.env.BASE_PATH ?? '/portfolio';
@@ -10,6 +12,6 @@ export default defineConfig({
   site,
   base,
   integrations: [sitemap({ filter: (page) => page !== notFoundUrl })],
-  markdown: { syntaxHighlight: false },
+  markdown: { syntaxHighlight: false, processor: satteri({ hastPlugins: [recordingFrames] }) },
   build: { inlineStylesheets: 'always' },
 });

@@ -1070,6 +1070,38 @@
       block-size: auto;
     }
 
+    /* Terminal recordings (see lib/recordingFrames.ts): on a phone they keep a readable size and scroll. */
+    .recording {
+      display: grid;
+      gap: 0.5rem;
+    }
+
+    .recording-frame {
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+
+      &:focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: 2px;
+      }
+    }
+
+    .recording-hint {
+      display: none;
+      font-size: var(--text-mono);
+    }
+
+    @media (width < 40rem) {
+      .recording-frame img {
+        inline-size: 51.25rem; /* 3/4 of the 1,100 px recording: its 15 px terminal text shows at about 11 px */
+        max-inline-size: none;
+      }
+
+      .recording-hint {
+        display: block;
+      }
+    }
+
     blockquote {
       padding-inline-start: 1.25rem;
       border-inline-start: 2px solid var(--ink);
