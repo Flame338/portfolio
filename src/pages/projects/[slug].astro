@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import { render } from 'astro:content';
+import Dither from '../../components/Dither.astro';
 import Footer from '../../components/Footer.astro';
 import Header from '../../components/Header.astro';
 import Layout from '../../layouts/Layout.astro';
@@ -115,7 +116,8 @@ const footerNote = meta.isSubmodule ? `This page is built from portfolio.md in t
 
     {
       data.numbers && data.numbers.length > 0 && (
-        <div class="band invert">
+        <div class="band invert project-numbers dithered">
+          <Dither />
           <ul class="stats" style={`--count: ${data.numbers.length}`}>
             {data.numbers.map((number) => (
               <li class="stat">
