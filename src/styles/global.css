@@ -893,6 +893,12 @@
       }
     }
 
+    img {
+      display: block;
+      max-inline-size: 100%;
+      block-size: auto;
+    }
+
     blockquote {
       padding-inline-start: 1.25rem;
       border-inline-start: 2px solid var(--ink);
