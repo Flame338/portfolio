@@ -1,7 +1,35 @@
 ---
 import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 import { projectHref, projectsIntro, STATUS_LABEL } from '../lib/projectModel.ts';
 import { getProjects } from '../lib/projects.ts';
+import triageLoop from '../../projects/triage/docs/portfolio/loop.svg';
+import luxcoreLatency from '../../projects/luxcore/docs/portfolio/latency.svg';
+import recallSearch from '../../projects/recall/docs/portfolio/search.gif';
+
+interface CardVisual {
+  asset: ImageMetadata;
+  alt: string;
+  kind: 'diagram' | 'recording';
+}
+
+const CARD_VISUALS: Partial<Record<string, CardVisual>> = {
+  triage: {
+    asset: triageLoop,
+    alt: 'Triage remediation loop: probe every 3 s, burn-rate alert, diagnose with KEDB or LuxCore WASM and Llama 3.3, policy gate, apply fix, stabilize and verify, and record in KEDB.',
+    kind: 'diagram',
+  },
+  luxcore: {
+    asset: luxcoreLatency,
+    alt: 'LuxCore before and after benchmarks: p99 keystroke latency on 100,000 documents dropped from 2,019 µs to 1,111 µs, and index RAM for 30,662 files dropped from 387 MB to 114 MB.',
+    kind: 'diagram',
+  },
+  recall: {
+    asset: recallSearch,
+    alt: 'Recall terminal recording searching across saved projects with live autocomplete and typo-tolerant matching.',
+    kind: 'recording',
+  },
+};
 
 const projects = await getProjects();
 const featured = projects.filter((project) => project.data.featured);
@@ -18,21 +46,37 @@ const base = import.meta.env.BASE_URL;
     featured.length > 0 && (
       <ul class="cards">
         {featured.map(({ slug, data }, i) => {
-          // The first featured project leads across the full width, with its numbers beside it.
+          // The first featured project leads across the full width, with its visual and numbers beside it.
           const lead = i === 0 && featured.length > 1 && (data.numbers?.length ?? 0) > 0;
+          const visual = CARD_VISUALS[slug];
           return (
             <li class:list={[lead && 'lead']}>
               <article class:list={['card reveal', lead && 'card-lead']}>
-                <div class="card-main">
-                  {data.cover && (
-                    <Image
-                      class="cover"
-                      src={data.cover.src}
-                      alt={data.cover.alt}
-                      widths={[480, 720, 1080]}
-                      sizes="(min-width: 50rem) 50vw, 100vw"
+                {visual ? (
+                  <div class:list={['card-visual', `card-visual-${visual.kind}`]}>
+                    <img
+                      src={visual.asset.src}
+                      width={visual.asset.width}
+                      height={visual.asset.height}
+                      alt={visual.alt}
+                      loading="lazy"
+                      decoding="async"
                     />
-                  )}
+                  </div>
+                ) : (
+                  data.cover && (
+                    <div class="card-visual card-visual-cover">
+                      <Image
+                        class="cover"
+                        src={data.cover.src}
+                        alt={data.cover.alt}
+                        widths={[480, 720, 1080]}
+                        sizes="(min-width: 50rem) 50vw, 100vw"
+                      />
+                    </div>
+                  )
+                )}
+                <div class="card-main">
                   <div class="meta mono">
                     <span>featured · {data.language}</span>
                     <span>{STATUS_LABEL[data.status]}</span>

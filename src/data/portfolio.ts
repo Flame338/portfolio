@@ -45,7 +45,7 @@ export const workEntries = [
     id: 'delivery',
     kind: 'work',
     title: 'Services and front ends',
-    line: 'A validation microservice, a bilingual onboarding flow, an upgrade to Angular 20',
+    line: 'Validation microservice, bilingual onboarding, Consumer Portal cleanup (3.5 MB to 1.4 MB)',
     tag: 'Spring Boot · Angular',
     href: '#delivery',
     keywords: ['java', 'spring', 'boot', 'microservice', 'validation', 'angular', 'typescript', 'forms', 'i18n', 'spanish', 'upgrade', 'accessibility', 'frontend', 'credit', 'equifax'],
@@ -60,9 +60,9 @@ export interface Stat {
 }
 
 export const stats: readonly Stat[] = [
-  { value: '1.1 ms', caption: 'or less for 99% of keystrokes in LuxCore on 100,000 documents. It was 2.0 ms.' },
-  { value: '13.7×', caption: 'faster indexing in Recall, from 1,286 to 17,614 files a second, on a drive whose files Windows had already cached.' },
-  { value: '1.4 MB', caption: "for Equifax's Consumer Portal after I led its cleanup, down from 3.5 MB. Its Lighthouse score went from 57 to 90+." },
+  { value: '1.1 ms', caption: 'p99 keystroke latency in LuxCore on 100,000 documents (down from 2.0 ms).' },
+  { value: '13.7×', caption: 'faster indexing in Recall (1,286 to 17,614 files/s on warm Windows cache).' },
+  { value: '1.4 MB', caption: 'Equifax Consumer Portal bundle size (down from 3.5 MB; Lighthouse 57 to 90+).' },
 ];
 
 export const stack = ['Java', 'Spring Boot', 'Angular', 'TypeScript', 'C++20', 'Rust', 'PostgreSQL', 'Cloudflare Workers'] as const;
@@ -88,22 +88,22 @@ export const employment: Employment = {
     {
       entryId: 'agentic',
       headline: '57 engineers',
-      body: 'I co-led the rollout of agentic AI developer tooling and trained 57 engineers on it. Jira data showed maintenance tasks taking about half as long afterwards.',
+      body: 'Co-led the rollout of agentic AI dev tooling and trained 57 engineers; Jira data showed maintenance tasks taking about 50% less time.',
     },
     {
       entryId: 'security',
       headline: '27% fewer findings',
-      body: 'On a communications service, I patched dependencies, updated the async code and moved it to a hardened Java container image. Vulnerability and tech-debt findings dropped 27%.',
+      body: 'Patched dependencies, updated async code, and moved a communications service to a hardened Java container image, cutting vulnerability and tech-debt findings by 27%.',
     },
     {
       entryId: 'sequence',
       headline: 'Fixed before UAT',
-      body: 'After a Spring Boot upgrade, duplicate-ID errors appeared. I traced them to a database migration that had reset the audit-log sequence, and the fix went in before user acceptance testing (UAT).',
+      body: 'After a Spring Boot upgrade introduced duplicate-ID errors, traced them to a database migration that reset the audit-log sequence and fixed it before UAT.',
     },
     {
       entryId: 'delivery',
       headline: 'Services and front ends',
-      body: 'I built an identifier-validation microservice to replace logic copied across services, and a consumer onboarding flow in Angular, in English and Spanish. I also led the Consumer Portal\'s tech-debt cleanup: replacing abandoned libraries and moving its state to Angular Signals cut its bundle from 3.5 MB to 1.4 MB and raised its Lighthouse score from 57 to 90+.',
+      body: 'Built an identifier-validation microservice replacing duplicated logic and an English/Spanish Angular onboarding flow. Led Consumer Portal cleanup (replaced abandoned libraries, moved state to Angular Signals), cutting the bundle from 3.5 MB to 1.4 MB and raising Lighthouse from 57 to 90+.',
     },
   ],
 };
@@ -114,14 +114,14 @@ export interface NavLink {
 }
 
 export const navLinks: readonly NavLink[] = [
-  { label: 'Projects', href: '#projects' },
   { label: 'Experience', href: '#experience' },
+  { label: 'Projects', href: '#projects' },
   { label: 'GitHub', href: 'https://github.com/Flame338' },
 ];
 
 export const projectPageLinks: readonly NavLink[] = [
-  { label: 'All projects', href: '#projects' },
   { label: 'Experience', href: '#experience' },
+  { label: 'All projects', href: '#projects' },
 ];
 
 export const navCta: NavLink = { label: 'Get in touch', href: '#contact' };
@@ -142,9 +142,9 @@ export const profile = {
   name: 'Steve Thomas',
   brand: 'steve thomas',
   eyebrow: 'SDE-II · Equifax · Thiruvananthapuram',
-  headline: 'Software that answers before you finish typing.',
+  headline: 'Backend services, search engines, and fast web UIs.',
   intro:
-    "At Equifax I build Spring Boot services and Angular front ends for identity and credit workflows. Outside work I wrote LuxCore, a search library in C++, and I'm building Recall in Rust, a terminal code search tool that uses it. The search box on this page runs LuxCore, compiled to WebAssembly, so try a typo. It also searches LuxCore's own source and shows how long that took.",
+    "I build Spring Boot services, Angular front ends, and low-latency search tools in C++ and Rust. The search box below runs my C++ search library (LuxCore) compiled to WebAssembly, with typo tolerance and live timing against LuxCore's own source.",
   description:
     'Steve Thomas is an SDE-II at Equifax who builds Spring Boot services and Angular front ends, and wrote a C++ search library.',
   education: 'B.Tech Computer Science, Mar Baselios College of Engineering and Technology, 2024',

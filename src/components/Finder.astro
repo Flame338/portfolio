@@ -15,7 +15,7 @@ const highlights = entries.filter((entry) => entry.highlight).length;
 <div class="finder">
   <search class="finder-control">
     <div class="finder-head mono">
-      <label for="finder-input">Search this portfolio (typos are fine)</label>
+      <label for="finder-input">Search portfolio and LuxCore source</label>
       <p id="finder-count" class="finder-count" aria-live="polite">{entries.length} entries</p>
     </div>
     <div class="finder-field">
@@ -40,7 +40,7 @@ const highlights = entries.filter((entry) => entry.highlight).length;
     <div id="finder-demo" class="finder-demo mono" data-corpus={corpusUrl}>
       <p data-demo-status>LuxCore source · loads when you search</p>
       <ol aria-label="Best passages of LuxCore's source">
-        <li data-demo-hit class="finder-hint">Matching passages from LuxCore's own source show up here.</li>
+        <li data-demo-hit class="finder-hint">Top source matches appear here.</li>
         <li data-demo-hit></li>
         <li data-demo-hit></li>
       </ol>
@@ -71,7 +71,7 @@ const highlights = entries.filter((entry) => entry.highlight).length;
       Show all {entries.length}
     </button>
   </div>
-  <p id="finder-empty" class="empty" hidden>Nothing matches that. I forgive one typo in words of three to five letters, and two in longer words.</p>
+  <p id="finder-empty" class="empty" hidden>No matches. Typo tolerance allows 1 edit in 3–5 letter words and 2 in longer words.</p>
 </div>
 
 <script>

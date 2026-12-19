@@ -208,22 +208,19 @@
   .hero-intro {
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    gap: 1.75rem;
-    padding: clamp(2.5rem, 7vw, 7rem) var(--gutter) 4rem;
+    justify-content: start;
+    gap: 1.25rem;
+    padding: clamp(2rem, 4.5vw, 3.5rem) var(--gutter) clamp(2rem, 4vw, 3rem);
     border-block-end: 1px solid var(--ink);
 
-    /* The finder list is far taller than the intro, so the intro rides along instead of stretching to match it. */
+    /* The finder list can be taller than the intro, so the intro rides along without forcing extra viewport height. */
     @container (min-width: 60rem) {
       align-self: start;
-      justify-content: start;
       border-block-end: 0;
 
       @media (min-height: 50rem) {
         position: sticky;
         inset-block-start: var(--header-offset);
-        justify-content: space-between;
-        min-block-size: min(100svh - var(--header-offset), 60rem);
       }
     }
   }
@@ -257,8 +254,8 @@
     flex-wrap: wrap;
     align-items: flex-end;
     justify-content: space-between;
-    gap: 1.5rem;
-    padding: clamp(3rem, 8vw, 4.5rem) var(--gutter) 2.5rem;
+    gap: 1.25rem 1.5rem;
+    padding: clamp(2.25rem, 5vw, 3.25rem) var(--gutter) 1.75rem;
   }
 
   .cards {
@@ -661,16 +658,17 @@
   .card {
     display: flex;
     flex-direction: column;
-    padding: 2.5rem var(--gutter);
+    gap: 1.25rem;
+    padding: clamp(1.5rem, 3.5vw, 2rem) var(--gutter);
     background: var(--paper);
 
     h3 {
-      font-size: 2.5rem;
+      font-size: clamp(2rem, 1.4rem + 1.4vw, 2.5rem);
       line-height: 1.1;
     }
 
     p {
-      max-inline-size: 32.5rem;
+      max-inline-size: 36rem;
     }
 
     .meta {
@@ -684,41 +682,130 @@
     flex: 1;
     display: flex;
     flex-direction: column;
-    gap: 1.25rem;
+    gap: 1rem;
+    min-inline-size: 0;
+  }
+
+  .card-visual {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 16 / 10;
+    border: 1px solid var(--ink);
+    background: var(--paper);
+    overflow: hidden;
+
+    img {
+      display: block;
+      inline-size: 100%;
+      block-size: 100%;
+      object-fit: contain;
+    }
+  }
+
+  .card-visual-diagram {
+    padding: 0.875rem;
+  }
+
+  .card-visual-recording {
+    padding: 0;
+  }
+
+  .card-visual-cover img {
+    object-fit: cover;
   }
 
   .card-lead {
-    gap: 2.5rem;
+    display: grid;
+    grid-template-areas:
+      'main'
+      'visual'
+      'numbers';
+    gap: 1.5rem;
+
+    &:not(:has(.card-visual)) {
+      grid-template-areas:
+        'main'
+        'numbers';
+    }
+
+    > .card-main {
+      grid-area: main;
+    }
+
+    > .card-visual {
+      grid-area: visual;
+      aspect-ratio: auto;
+      max-block-size: 28rem;
+
+      img {
+        inline-size: auto;
+        max-inline-size: 100%;
+        block-size: auto;
+        max-block-size: 26rem;
+        object-fit: contain;
+      }
+    }
+
+    > .card-numbers {
+      grid-area: numbers;
+    }
 
     @container (min-width: 60rem) {
-      display: grid;
-      grid-template-columns: minmax(0, 7fr) minmax(16rem, 5fr);
-      align-items: center;
-      gap: clamp(2.5rem, 5vw, 4.5rem);
-      padding-block: clamp(2.5rem, 5vw, 3.5rem);
+      grid-template-columns: minmax(0, 1fr) minmax(16rem, 22rem);
+      grid-template-areas:
+        'main visual'
+        'numbers visual';
+      align-items: start;
+      gap: 1.75rem clamp(2rem, 4vw, 3.5rem);
+      padding-block: clamp(1.75rem, 3.5vw, 2.5rem);
+
+      &:not(:has(.card-visual)) {
+        grid-template-columns: minmax(0, 7fr) minmax(16rem, 5fr);
+        grid-template-areas: 'main numbers';
+        align-items: center;
+      }
+
+      > .card-visual {
+        align-self: stretch;
+        max-block-size: 30rem;
+
+        img {
+          max-block-size: 28rem;
+        }
+      }
     }
 
     h3 {
-      font-size: clamp(2.5rem, 1.5rem + 2.4vw, 3.25rem);
+      font-size: clamp(2.25rem, 1.5rem + 2vw, 3rem);
     }
   }
 
   /* The lead project's own numbers, from its page's front matter. */
   .card-numbers {
+    display: grid;
     margin: 0;
     border: 1px solid var(--ink);
 
     > div {
-      padding: 1.125rem 1.25rem;
+      padding: 1rem 1.125rem;
     }
 
     > div + div {
       border-block-start: 1px solid var(--ink);
     }
 
+    @container (min-width: 60rem) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+
+      > div + div {
+        border-block-start: 0;
+        border-inline-start: 1px solid var(--ink);
+      }
+    }
+
     dt {
       font-family: var(--font-display);
-      font-size: 2rem;
+      font-size: clamp(1.625rem, 1.3rem + 0.8vw, 2rem);
       font-weight: 300;
       line-height: 1.1;
       font-variant-numeric: tabular-nums;
@@ -739,7 +826,7 @@
 
   .card .cover {
     aspect-ratio: 16 / 10;
-    border: 1px solid var(--ink);
+    border: 0;
   }
 
   .project-cover {
@@ -782,7 +869,7 @@
     flex-wrap: wrap;
     justify-content: space-between;
     gap: 0.75rem;
-    padding: 3rem var(--gutter) 1rem;
+    padding: 2rem var(--gutter) 0.75rem;
   }
 
   .project-list {
@@ -1181,14 +1268,14 @@
   }
 
   .experience-intro {
-    padding: clamp(3rem, 8vw, 4.5rem) var(--gutter) 2.5rem;
+    padding: clamp(2.25rem, 5vw, 3.25rem) var(--gutter) 2rem;
 
     h2 {
-      margin-block-start: 1rem;
+      margin-block-start: 0.75rem;
     }
 
     p {
-      margin-block-start: 1.25rem;
+      margin-block-start: 1rem;
       max-inline-size: 23.75rem;
     }
 
@@ -1209,8 +1296,8 @@
 
     li {
       display: grid;
-      gap: 0.5rem 2rem;
-      padding: 1.375rem var(--gutter);
+      gap: 0.625rem 2rem;
+      padding: 1.25rem var(--gutter);
 
       @container (min-width: 40rem) {
         grid-template-columns: 11.25rem minmax(0, 1fr);
@@ -1222,12 +1309,77 @@
     }
   }
 
+  .role-content {
+    display: grid;
+    gap: 0.875rem;
+    min-inline-size: 0;
+  }
+
+  .role-visual {
+    padding-block-start: 0.25rem;
+  }
+
+  .role-svg {
+    display: block;
+    inline-size: 100%;
+    max-inline-size: 28rem;
+    block-size: auto;
+    font-family: var(--font-mono);
+    overflow: visible;
+  }
+
+  .role-svg-meta,
+  .role-svg-label {
+    fill: currentColor;
+    font-size: 10.5px;
+    opacity: 0.85;
+  }
+
+  .role-svg-val,
+  .role-svg-box {
+    fill: currentColor;
+    font-size: 11px;
+  }
+
+  .role-svg-step {
+    fill: currentColor;
+    font-size: 10px;
+    opacity: 0.78;
+  }
+
+  .role-svg-ink {
+    fill: var(--ink);
+    opacity: 1;
+  }
+
+  .role-svg-outline {
+    stroke: currentColor;
+    stroke-width: 1;
+    fill: none;
+  }
+
+  .role-svg-fill {
+    fill: currentColor;
+  }
+
+  .role-svg-rule {
+    stroke: currentColor;
+    stroke-width: 1;
+    opacity: 0.35;
+  }
+
+  .role-svg-arrow {
+    stroke: currentColor;
+    stroke-width: 1.25;
+    fill: none;
+  }
+
   .contact {
     border-block-end: 1px solid var(--ink);
   }
 
   .contact-title {
-    padding: clamp(3rem, 10vw, 6rem) var(--gutter);
+    padding: clamp(2.5rem, 6vw, 4rem) var(--gutter);
     border-block-end: 1px solid var(--ink);
 
     @container (min-width: 50rem) {

@@ -5,7 +5,6 @@ import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import Hero from '../components/Hero.astro';
 import Projects from '../components/Projects.astro';
-import Numbers from '../components/Numbers.astro';
 import Layout from '../layouts/Layout.astro';
 import { profile } from '../data/portfolio.ts';
 import { getEntries } from '../lib/entries.ts';
@@ -21,9 +20,8 @@ const home = new URL(path, Astro.site).href;
   <Header />
   <main id="main" tabindex="-1">
     <Hero entries={entries} />
-    <Numbers />
-    <Projects />
     <Experience />
+    <Projects />
     <Contact />
   </main>
   <Footer />

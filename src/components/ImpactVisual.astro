@@ -1,0 +1,97 @@
+---
+import type { EntryId } from '../data/portfolio.ts';
+
+interface Props {
+  entryId: EntryId;
+}
+
+const { entryId } = Astro.props;
+---
+
+<div class="role-visual" aria-hidden="true">
+  {entryId === 'agentic' && (
+    <svg class="role-svg" viewBox="0 0 380 78" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <text class="role-svg-meta" x="0" y="12">maintenance time</text>
+      <text class="role-svg-meta" x="380" y="12" text-anchor="end">57 engineers</text>
+      <line class="role-svg-rule" x1="0" y1="20.5" x2="380" y2="20.5" />
+
+      <text class="role-svg-label" x="0" y="42">before</text>
+      <rect class="role-svg-outline" x="56.5" y="30.5" width="235" height="14" />
+      <text class="role-svg-val" x="300" y="42">100%</text>
+
+      <text class="role-svg-label" x="0" y="68">after</text>
+      <rect class="role-svg-fill" x="56" y="56" width="118" height="15" />
+      <text class="role-svg-val" x="182" y="68">~50% (−50%)</text>
+    </svg>
+  )}
+
+  {entryId === 'security' && (
+    <svg class="role-svg" viewBox="0 0 380 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <text class="role-svg-meta" x="0" y="13">findings</text>
+      <rect class="role-svg-outline" x="249.5" y="0.5" width="130" height="18" />
+      <text class="role-svg-meta" x="314.5" y="13" text-anchor="middle">hardened image</text>
+      <line class="role-svg-rule" x1="0" y1="24.5" x2="380" y2="24.5" />
+
+      <text class="role-svg-label" x="0" y="46">before</text>
+      <rect class="role-svg-outline" x="56.5" y="34.5" width="235" height="14" />
+      <text class="role-svg-val" x="300" y="46">100%</text>
+
+      <text class="role-svg-label" x="0" y="71">after</text>
+      <rect class="role-svg-fill" x="56" y="59" width="172" height="15" />
+      <text class="role-svg-val" x="236" y="71">73% (−27%)</text>
+    </svg>
+  )}
+
+  {entryId === 'sequence' && (
+    <svg class="role-svg" viewBox="0 0 380 62" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect class="role-svg-outline" x="0.5" y="4.5" width="110" height="53" />
+      <text class="role-svg-step" x="10" y="20">01</text>
+      <text class="role-svg-box" x="10" y="36">Spring Boot</text>
+      <text class="role-svg-box" x="10" y="50">upgrade</text>
+
+      <line class="role-svg-arrow" x1="114" y1="31" x2="128" y2="31" />
+      <polyline class="role-svg-arrow" points="124,27 129,31 124,35" />
+
+      <rect class="role-svg-outline" x="134.5" y="4.5" width="110" height="53" />
+      <text class="role-svg-step" x="144" y="20">02</text>
+      <text class="role-svg-box" x="144" y="36">Sequence</text>
+      <text class="role-svg-box" x="144" y="50">reset</text>
+
+      <line class="role-svg-arrow" x1="248" y1="31" x2="262" y2="31" />
+      <polyline class="role-svg-arrow" points="258,27 263,31 258,35" />
+
+      <rect class="role-svg-fill" x="268" y="4" width="112" height="54" />
+      <text class="role-svg-step role-svg-ink" x="278" y="20">03</text>
+      <text class="role-svg-box role-svg-ink" x="278" y="36">Fixed</text>
+      <text class="role-svg-box role-svg-ink" x="278" y="50">pre-UAT</text>
+    </svg>
+  )}
+
+  {entryId === 'delivery' && (
+    <svg class="role-svg" viewBox="0 0 380 124" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <text class="role-svg-meta" x="0" y="12">bundle size</text>
+      <text class="role-svg-meta" x="380" y="12" text-anchor="end">−60%</text>
+
+      <text class="role-svg-label" x="0" y="31">before</text>
+      <rect class="role-svg-outline" x="56.5" y="20.5" width="210" height="12" />
+      <text class="role-svg-val" x="274" y="31">3.5 MB</text>
+
+      <text class="role-svg-label" x="0" y="50">after</text>
+      <rect class="role-svg-fill" x="56" y="39" width="84" height="13" />
+      <text class="role-svg-val" x="148" y="50">1.4 MB</text>
+
+      <line class="role-svg-rule" x1="0" y1="62.5" x2="380" y2="62.5" />
+
+      <text class="role-svg-meta" x="0" y="79">lighthouse</text>
+      <text class="role-svg-meta" x="380" y="79" text-anchor="end">+33 pts</text>
+
+      <text class="role-svg-label" x="0" y="98">before</text>
+      <rect class="role-svg-outline" x="56.5" y="87.5" width="119.7" height="12" />
+      <text class="role-svg-val" x="184" y="98">57</text>
+
+      <text class="role-svg-label" x="0" y="117">after</text>
+      <rect class="role-svg-fill" x="56" y="106" width="189" height="13" />
+      <text class="role-svg-val" x="253" y="117">90+</text>
+    </svg>
+  )}
+</div>
