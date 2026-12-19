@@ -58,9 +58,11 @@ export interface Stat {
 
 export const stats: readonly Stat[] = [
   { value: '1.1 ms', caption: 'or less for 99% of keystrokes in LuxCore on 100,000 documents. It was 2.0 ms.' },
-  { value: '3.4×', caption: 'less RAM for a LuxCore index of 30,662 files, from 387 MB to 114 MB.' },
   { value: '13.7×', caption: 'faster indexing in Recall, from 1,286 to 17,614 files a second, on a drive whose files Windows had already cached.' },
+  { value: '1.4 MB', caption: "for Equifax's Consumer Portal after I led its cleanup, down from 3.5 MB. Its Lighthouse score went from 57 to 90+." },
 ];
+
+export const stack = ['Java', 'Spring Boot', 'Angular', 'TypeScript', 'C++20', 'Rust', 'PostgreSQL', 'Cloudflare Workers'] as const;
 
 export interface Role {
   entryId: EntryId;
