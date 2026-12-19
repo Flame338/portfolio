@@ -1,5 +1,5 @@
 ---
-import { employment } from '../data/portfolio.ts';
+import { employment, stack } from '../data/portfolio.ts';
 import Dither from './Dither.astro';
 ---
 
@@ -10,6 +10,7 @@ import Dither from './Dither.astro';
       <p class="mono">{employment.period}</p>
       <h2 id="experience-title">{employment.company}</h2>
       <p>{employment.summary}</p>
+      <p class="mono stack">{stack.join(' · ')}</p>
     </div>
     <ul class="roles">
       {

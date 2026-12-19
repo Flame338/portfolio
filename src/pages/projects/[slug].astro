@@ -32,6 +32,8 @@ const toc = headings.filter((heading) => heading.depth === 2);
 const next = nextProject(await getProjects(), slug);
 
 const status = STATUS_LABEL[data.status];
+// Splits after each slash and dot, so a long address wraps there and never inside a name like cf_ai_triage.
+const displayUrl = (href: string) => href.replace(/^https?:\/\//, '').split(/(?<=[/.])/);
 const updated = meta.updated?.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 const footerNote = meta.isSubmodule ? `This page is built from portfolio.md in the ${data.title} repo.` : null;
 ---
@@ -79,11 +81,30 @@ const footerNote = meta.isSubmodule ? `This page is built from portfolio.md in t
             )
           }
           {
-            data.source && (
+            data.source ? (
               <div class="fact fact-link cell">
                 <dt>Source</dt>
                 <dd>
-                  <a href={data.source}>{data.source.replace(/^https?:\/\//, '')}</a>
+                  <a href={data.source}>
+                    {displayUrl(data.source).map((part, i) => (i > 0 ? <><wbr />{part}</> : part))}
+                  </a>
+                </dd>
+              </div>
+            ) : (
+              <div class="fact">
+                <dt class="mono">source</dt>
+                <dd>Not public yet</dd>
+              </div>
+            )
+          }
+          {
+            data.demo && (
+              <div class="fact fact-link cell">
+                <dt>Live demo</dt>
+                <dd>
+                  <a href={data.demo}>
+                    {displayUrl(data.demo).map((part, i) => (i > 0 ? <><wbr />{part}</> : part))}
+                  </a>
                 </dd>
               </div>
             )
