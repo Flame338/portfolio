@@ -15,7 +15,9 @@ import Dither from './Dither.astro';
           <li class="reveal">
             <a class="cell hover-ink" href={link.href}>
               <span>{link.label}</span>
-              <span>{link.value}</span>
+              <span class="contact-value">
+                {link.value} <span aria-hidden="true">↗</span>
+              </span>
             </a>
           </li>
         ))

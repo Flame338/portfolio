@@ -1,0 +1,19 @@
+---
+import { stats } from '../data/portfolio.ts';
+import Dither from './Dither.astro';
+---
+
+<section class="numbers invert dithered" aria-labelledby="numbers-title">
+  <Dither />
+  <h2 id="numbers-title" class="visually-hidden">In numbers</h2>
+  <ul class="stats">
+    {
+      stats.map((stat) => (
+        <li class="stat reveal">
+          <p class="stat-value">{stat.value}</p>
+          <p class="stat-caption">{stat.caption}</p>
+        </li>
+      ))
+    }
+  </ul>
+</section>

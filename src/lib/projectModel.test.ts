@@ -41,6 +41,7 @@ describe('projectEntry', () => {
       tag: 'C++20',
       href: '/portfolio/projects/luxcore/',
       keywords: ['search', 'library', 'lucene', 'bm25', 'cpp', 'c++'],
+      highlight: false,
     });
   });
 

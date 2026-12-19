@@ -9,38 +9,49 @@ interface Props {
 
 const { entries } = Astro.props;
 const corpusUrl = `${homePath(import.meta.env.BASE_URL)}search/luxcore-source.json`;
+const highlights = entries.filter((entry) => entry.highlight).length;
 ---
 
 <div class="finder">
   <search class="finder-control">
-    <label class="mono" for="finder-input">Search this portfolio (typos are fine)</label>
-    <input
-      id="finder-input"
-      class="finder-input"
-      type="search"
-      placeholder="try: serch, rust, angular"
-      autocomplete="off"
-      autocorrect="off"
-      autocapitalize="none"
-      spellcheck="false"
-      enterkeyhint="search"
-    />
-    <p id="finder-count" class="mono finder-count" aria-live="polite">{entries.length} of {entries.length} entries</p>
+    <div class="finder-head mono">
+      <label for="finder-input">Search this portfolio (typos are fine)</label>
+      <p id="finder-count" class="finder-count" aria-live="polite">{entries.length} entries</p>
+    </div>
+    <div class="finder-field">
+      <svg class="finder-icon" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="10.5" cy="10.5" r="6.5"></circle>
+        <path d="M15.5 15.5 21 21"></path>
+      </svg>
+      <input
+        id="finder-input"
+        class="finder-input"
+        type="search"
+        placeholder="try: serch, rust, angular"
+        autocomplete="off"
+        autocorrect="off"
+        autocapitalize="none"
+        spellcheck="false"
+        enterkeyhint="search"
+        aria-keyshortcuts="/"
+      />
+      <kbd class="finder-key mono" title="Press / to search">/</kbd>
+    </div>
     <div id="finder-demo" class="finder-demo mono" data-corpus={corpusUrl}>
       <p data-demo-status>LuxCore source · loads when you search</p>
       <ol aria-label="Best passages of LuxCore's source">
-        <li data-demo-hit></li>
+        <li data-demo-hit class="finder-hint">Matching passages from LuxCore's own source show up here.</li>
         <li data-demo-hit></li>
         <li data-demo-hit></li>
       </ol>
     </div>
   </search>
-  <ul class="results" aria-label="Portfolio entries">
+  <ul id="finder-results" class="results" aria-label="Portfolio entries">
     {
       entries.map((entry) => {
         const Row = entry.href ? 'a' : 'div';
         return (
-          <li data-finder-row data-tokens={entryTokens(entry).join(' ')}>
+          <li data-finder-row data-highlight={entry.highlight ? '' : undefined} data-tokens={entryTokens(entry).join(' ')}>
             <Row class:list={['row', entry.href && 'cell hover-ink']} href={entry.href ?? undefined}>
               <span class="row-kind mono">{entry.kind}</span>
               <span class="row-body">
@@ -54,6 +65,12 @@ const corpusUrl = `${homePath(import.meta.env.BASE_URL)}search/luxcore-source.js
       })
     }
   </ul>
+  <div id="finder-foot" class="finder-foot mono" hidden>
+    <p>{highlights} highlights · type to search all {entries.length}</p>
+    <button id="finder-all" class="finder-all cell hover-ink" type="button" aria-controls="finder-results" aria-expanded="false">
+      Show all {entries.length}
+    </button>
+  </div>
   <p id="finder-empty" class="empty" hidden>Nothing matches that. I forgive one typo in words of three to five letters, and two in longer words.</p>
 </div>
 
