@@ -14,7 +14,9 @@ export interface Corpus {
   passages: [number, number, string][];
 }
 
-export const corpusFile = (path: string): boolean => /\.(md|cpp|h|c|py)$/.test(path) || path === 'Makefile';
+// Tests are left out: they are half the corpus, and their deliberate typos would answer typo queries literally.
+export const corpusFile = (path: string): boolean =>
+  !path.startsWith('tests/') && (/\.(md|cpp|h|c|py)$/.test(path) || path === 'Makefile');
 
 /**
  * Splits a file at blank lines into passages of at least `min` lines, and cuts any passage at `max` lines.

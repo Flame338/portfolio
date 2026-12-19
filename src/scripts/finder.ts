@@ -48,9 +48,14 @@ function showSource(query: string) {
     hitItems.forEach((item) => item.replaceChildren());
     return;
   }
+  // LuxCore completes the word being typed but forgives typos only in finished words,
+  // so a second search treats the last word as finished and fills any slots the first left.
   const before = performance.now();
-  const hits = index.search(query, hitItems.length);
+  const typing = index.search(query, hitItems.length);
+  const finished = /\s$/.test(query) ? [] : index.search(`${query} `, hitItems.length);
   const took = performance.now() - before;
+  const seen = new Set(typing.map((hit) => hit.key));
+  const hits = [...typing, ...finished.filter((hit) => !seen.has(hit.key))].slice(0, hitItems.length);
   setStatus(`${size} · ${formatDuration(took, resolution)}`);
   hitItems.forEach((item, i) => {
     const hit = hits[i];
