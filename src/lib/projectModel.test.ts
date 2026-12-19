@@ -70,13 +70,12 @@ describe('nextProject', () => {
 });
 
 describe('projectsIntro', () => {
-  it('spells out the featured count', () => {
-    assert.match(projectsIntro(2), /^Two I'd show you first/);
-    assert.match(projectsIntro(1), /^One I'd show you first/);
+  it('returns plain intro copy when projects are featured', () => {
+    assert.equal(projectsIntro(2), 'Selected projects, with benchmarks and write-ups.');
+    assert.equal(projectsIntro(1), 'Selected projects, with benchmarks and write-ups.');
   });
 
-  it('states no number when nothing is featured or the count is large', () => {
-    assert.doesNotMatch(projectsIntro(0), /show you first/);
-    assert.doesNotMatch(projectsIntro(11), /show you first/);
+  it('returns fallback copy when nothing is featured', () => {
+    assert.equal(projectsIntro(0), 'All projects.');
   });
 });

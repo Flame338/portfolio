@@ -1,6 +1,7 @@
 ---
 import { employment, stack } from '../data/portfolio.ts';
 import Dither from './Dither.astro';
+import ImpactVisual from './ImpactVisual.astro';
 ---
 
 <section id="experience" class="experience invert dithered" aria-labelledby="experience-title">
@@ -17,7 +18,10 @@ import Dither from './Dither.astro';
         employment.roles.map((role) => (
           <li id={role.entryId} class="reveal">
             <h3 class="role-headline">{role.headline}</h3>
-            <p>{role.body}</p>
+            <div class="role-content">
+              <p>{role.body}</p>
+              <ImpactVisual entryId={role.entryId} />
+            </div>
           </li>
         ))
       }
