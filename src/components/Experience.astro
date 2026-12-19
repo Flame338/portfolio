@@ -3,10 +3,10 @@ import { employment, stack } from '../data/portfolio.ts';
 import Dither from './Dither.astro';
 ---
 
-<section id="experience" class="invert" aria-labelledby="experience-title">
+<section id="experience" class="experience invert dithered" aria-labelledby="experience-title">
+  <Dither />
   <div class="experience-grid">
-    <div class="experience-intro dithered">
-      <Dither />
+    <div class="experience-intro">
       <p class="mono">{employment.period}</p>
       <h2 id="experience-title">{employment.company}</h2>
       <p>{employment.summary}</p>

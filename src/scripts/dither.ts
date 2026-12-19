@@ -1,7 +1,10 @@
 /*
- * Ordered dither in four flat tones. Each panel sets them in CSS: --dither-0 is the panel's own colour and
+ * Ordered dither in four flat tones, set per panel in CSS. By default --dither-0 is the panel's own colour and
  * --dither-3 the peak, which sits on the panel's bottom edge. The tones rise no further than --dither-reach,
  * and with --dither-text: clear they also fade out below the panel's content.
+ *
+ * With --dither-mode: field the tones run from darkest to lightest and fill the whole panel instead, lighter
+ * towards the top, with noise scaled to the panel so a short band gets a few broad shapes.
  *
  * The shader runs once per cell, and each cell is a whole number of device pixels, so the grid stays
  * even at any display scaling. The Bayer pattern is fixed; only the noise under it moves. Drawing stops
@@ -21,6 +24,8 @@ uniform float uCell;    // cell size in CSS px
 uniform float uSpill;   // CSS px of the canvas below the panel's bottom edge
 uniform float uReach;   // CSS px
 uniform float uTime;
+uniform vec2 uSize;     // the panel in CSS px
+uniform float uField;   // 1.0 fills the panel, 0.0 rises from its bottom edge
 uniform vec3 uC0, uC1, uC2, uC3;
 float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float noise(vec2 p) {
@@ -42,8 +47,16 @@ void main() {
   float rise = px.y - uSpill;               // CSS px above the panel's bottom edge
   float t = uTime * 0.09;
   vec2 q = px / 320.0;                      // noise scale in CSS px, the same in every panel
-  float w = fbm(q + vec2(t * 0.35, -t * 0.25)) - 0.5;
-  float light = 1.0 - rise / uReach + w * 0.5 + 0.08 * sin(q.x * 1.3 + t * 1.4);
+  float light;
+  if (uField > 0.5) {
+    vec2 uv = vec2(px.x, rise) / uSize;
+    vec2 f = (uv * 2.0 - 1.0) * vec2(uSize.x / uSize.y, 1.0);
+    float w = fbm(f * 0.8 + vec2(t * 0.35, -t * 0.25)) - 0.5;
+    light = uv.y * 0.85 + w * 0.9 + 0.12 * sin(f.x * 1.3 + t * 1.4) + 0.05;
+  } else {
+    float w = fbm(q + vec2(t * 0.35, -t * 0.25)) - 0.5;
+    light = 1.0 - rise / uReach + w * 0.5 + 0.08 * sin(q.x * 1.3 + t * 1.4);
+  }
   float level = floor(clamp(light, 0.0, 0.999) * 3.0 + bayer8(cell));
   vec3 col = uC0;
   if (level >= 1.0) col = uC1;
@@ -105,6 +118,8 @@ function setup(gl: WebGLRenderingContext) {
     spill: at('uSpill'),
     reach: at('uReach'),
     time: at('uTime'),
+    size: at('uSize'),
+    field: at('uField'),
     colours: ['uC0', 'uC1', 'uC2', 'uC3'].map(at),
   };
 }
@@ -121,7 +136,9 @@ function start(canvas: HTMLCanvasElement) {
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const style = getComputedStyle(canvas);
   const colours = readColours(style);
+  const field = style.getPropertyValue('--dither-mode').trim() === 'field';
   let reach = 1;
+  let size = [1, 1];
   let cell = CELL;
   let spill = 0;
   let time = 4;
@@ -140,11 +157,12 @@ function start(canvas: HTMLCanvasElement) {
     canvas.style.width = `${cols * cell}px`;
     canvas.style.height = `${rows * cell}px`;
     spill = rows * cell - height;
+    size = [Math.max(1, width), Math.max(1, height)];
     // Noise adds up to a quarter of the reach, so 0.8 of the free space keeps every cell below the content.
     const panelBottom = panel.getBoundingClientRect().bottom;
     const contentBottom = Math.max(...content.map((el) => el.getBoundingClientRect().bottom), panelBottom - height);
     const free = style.getPropertyValue('--dither-text').trim() === 'clear' ? (panelBottom - contentBottom) * 0.8 : Infinity;
-    reach = Math.max(1, Math.min(readLength(style, '--dither-reach'), free));
+    reach = field ? height : Math.max(1, Math.min(readLength(style, '--dither-reach'), free));
     gl.viewport(0, 0, cols, rows);
   };
 
@@ -166,6 +184,8 @@ function start(canvas: HTMLCanvasElement) {
     gl.uniform1f(uniforms.spill, spill);
     gl.uniform1f(uniforms.reach, reach);
     gl.uniform1f(uniforms.time, time);
+    gl.uniform2f(uniforms.size, size[0] ?? 1, size[1] ?? 1);
+    gl.uniform1f(uniforms.field, field ? 1 : 0);
     uniforms.colours.forEach((at, i) => gl.uniform3fv(at, colours[i] ?? [0, 0, 0]));
     gl.drawArrays(gl.TRIANGLES, 0, 3);
     canvas.dataset.ready = '';

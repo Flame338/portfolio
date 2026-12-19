@@ -1225,23 +1225,17 @@
     }
   }
 
-  /* Tones step evenly from the panel colour to the peak. */
-  .experience-intro {
-    --dither-0: var(--ink);
-    --dither-1: #1d5b47;
-    --dither-2: #2c6a55;
-    --dither-3: #3a7862;
-    --dither-reach: 28rem;
-    --dither-text: clear; /* light text stays on plain ink */
-  }
-
-  /* Behind text, so the tones stop well short of Experience's peak: paper on #24614d is still 6.2:1. */
-  .numbers {
-    --dither-0: var(--ink);
-    --dither-1: #145039;
-    --dither-2: #1c5843;
-    --dither-3: #24614d;
-    --dither-reach: 16rem;
+  /*
+   * The two green bands fill with a field of tones on both sides of the ink, darkest first, so they average
+   * out to the ink. Paper text on the lightest, #306854, is still 5.5:1.
+   */
+  .numbers,
+  .experience {
+    --dither-mode: field;
+    --dither-0: #002116;
+    --dither-1: #003828;
+    --dither-2: var(--ink);
+    --dither-3: #306854;
   }
 
   .contact-title {
