@@ -1101,6 +1101,21 @@
       white-space: nowrap;
     }
 
+    /*
+     * On a phone the minimum width and unbroken labels pushed the last column, usually the result, off the
+     * screen. Headers and row labels wrap there instead; the values stay on one line.
+     */
+    @media (width < 40rem) {
+      :is(th, td) {
+        min-inline-size: 0;
+        padding-inline: 0.75rem;
+      }
+
+      :is(th, td:first-child) {
+        white-space: normal;
+      }
+    }
+
     tr:last-child > * {
       border-block-end: 0;
     }
@@ -1251,12 +1266,13 @@
   }
 
   /*
-   * The two green bands fill with a field of tones on both sides of the ink, darkest first, so they average
-   * out to the ink. Paper text on the lightest, #306854, is still 5.5:1.
+   * Every dithered panel fills with a field of tones on both sides of its own colour, darkest first, so it
+   * averages out to that colour. Paper text on the lightest green, #306854, is still 5.5:1, and ink text on
+   * the darkest pale tone, #dde2d8, is 7.4:1.
    */
   .numbers,
-  .experience {
-    --dither-mode: field;
+  .experience,
+  .project-numbers {
     --dither-0: #002116;
     --dither-1: #003828;
     --dither-2: var(--ink);
@@ -1264,11 +1280,10 @@
   }
 
   .contact-title {
-    --dither-0: var(--paper);
-    --dither-1: #e2e5dc;
-    --dither-2: #d6dcd2;
-    --dither-3: #c9d4c8;
-    --dither-reach: 26rem; /* ink text reads fine over the pale tones */
+    --dither-0: #dde2d8;
+    --dither-1: #e6e8e0;
+    --dither-2: var(--paper);
+    --dither-3: #f8f7f3;
   }
 
   .not-found {
