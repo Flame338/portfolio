@@ -141,7 +141,7 @@ export const profile = {
   eyebrow: 'SDE-II · Equifax · Thiruvananthapuram',
   headline: 'Software that answers before you finish typing.',
   intro:
-    "At Equifax I build Spring Boot services and Angular front ends for identity and credit workflows. Outside work I wrote LuxCore, a search library in C++, and I'm building Recall in Rust, a terminal code search tool that uses it. The search box on this page allows as many typos as LuxCore does, so try one.",
+    "At Equifax I build Spring Boot services and Angular front ends for identity and credit workflows. Outside work I wrote LuxCore, a search library in C++, and I'm building Recall in Rust, a terminal code search tool that uses it. The search box on this page runs LuxCore, compiled to WebAssembly, so try a typo. It also searches LuxCore's own source and shows how long that took.",
   description:
     'Steve Thomas is an SDE-II at Equifax who builds Spring Boot services and Angular front ends, and wrote a C++ search library.',
   education: 'B.Tech Computer Science, Mar Baselios College of Engineering and Technology, 2024',

@@ -4,3 +4,6 @@
 [submodule "projects/triage"]
 	path = projects/triage
 	url = https://github.com/Flame338/cf_ai_triage
+[submodule "projects/recall"]
+	path = projects/recall
+	url = https://github.com/Flame338/recall-tui

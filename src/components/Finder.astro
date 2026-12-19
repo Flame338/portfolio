@@ -1,12 +1,14 @@
 ---
 import type { Entry } from '../data/portfolio.ts';
 import { entryTokens } from '../lib/search.ts';
+import { homePath } from '../lib/paths.ts';
 
 interface Props {
   entries: readonly Entry[];
 }
 
 const { entries } = Astro.props;
+const corpusUrl = `${homePath(import.meta.env.BASE_URL)}search/luxcore-source.json`;
 ---
 
 <div class="finder">
@@ -24,6 +26,14 @@ const { entries } = Astro.props;
       enterkeyhint="search"
     />
     <p id="finder-count" class="mono finder-count" aria-live="polite">{entries.length} of {entries.length} entries</p>
+    <div id="finder-demo" class="finder-demo mono" data-corpus={corpusUrl}>
+      <p data-demo-status>LuxCore source · loads when you search</p>
+      <ol aria-label="Best passages of LuxCore's source">
+        <li data-demo-hit></li>
+        <li data-demo-hit></li>
+        <li data-demo-hit></li>
+      </ol>
+    </div>
   </search>
   <ul class="results" aria-label="Portfolio entries">
     {
