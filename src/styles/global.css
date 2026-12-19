@@ -1101,6 +1101,21 @@
       white-space: nowrap;
     }
 
+    /*
+     * On a phone the minimum width and unbroken labels pushed the last column, usually the result, off the
+     * screen. Headers and row labels wrap there instead; the values stay on one line.
+     */
+    @media (width < 40rem) {
+      :is(th, td) {
+        min-inline-size: 0;
+        padding-inline: 0.75rem;
+      }
+
+      :is(th, td:first-child) {
+        white-space: normal;
+      }
+    }
+
     tr:last-child > * {
       border-block-end: 0;
     }
