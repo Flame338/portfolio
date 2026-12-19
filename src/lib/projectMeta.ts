@@ -36,7 +36,8 @@ export function readProjectMeta(slug: string, recorded: Date | null, deps: MetaD
   const log = (...args: string[]) => deps.git(['-C', folder, 'log', '-1', ...args]).trim();
   try {
     const revision = log('--format=%h') || null;
-    const updated = parseDate(log('--format=%cI', '--', '.', ':(exclude)portfolio.md'));
+    // The page and its pictures are about the project, so editing them doesn't date the project.
+    const updated = parseDate(log('--format=%cI', '--', '.', ':(exclude)portfolio.md', ':(exclude)docs/portfolio'));
     return { updated, revision, isSubmodule };
   } catch {
     return { updated: null, revision: null, isSubmodule };

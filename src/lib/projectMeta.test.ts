@@ -14,7 +14,7 @@ const deps = (overrides: Partial<MetaDeps>): MetaDeps => ({
 });
 
 describe('readProjectMeta', () => {
-  it('dates a submodule by its latest commit that changed more than portfolio.md, and shows HEAD', () => {
+  it('dates a submodule by its latest commit outside portfolio.md and docs/portfolio, and shows HEAD', () => {
     const root = mkdtempSync(join(tmpdir(), 'project-meta-'));
     const folder = join(root, 'projects', 'luxcore');
     const git = (args: string[], date = '2026-01-01T00:00:00Z') =>
@@ -32,6 +32,8 @@ describe('readProjectMeta', () => {
       git(['init', '-q']);
       commit('main.cpp', '2026-10-01T10:00:00+05:30');
       commit('portfolio.md', '2026-11-30T10:00:00+05:30');
+      mkdirSync(join(folder, 'docs', 'portfolio'), { recursive: true });
+      commit('docs/portfolio/chart.svg', '2026-12-19T10:00:00+05:30');
 
       const meta = readProjectMeta('luxcore', null, {
         root,
