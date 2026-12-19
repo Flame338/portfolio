@@ -353,14 +353,30 @@
     transition: background-color var(--hover-ease), color var(--hover-ease);
   }
 
-  .hover-ink:is(:hover, :focus-visible) {
+  /*
+   * Hover styles apply only where something really hovers. On a touchscreen a tap leaves :hover on the
+   * element until the next tap elsewhere, so a row or button would stay inked after you tapped it.
+   */
+  .hover-ink:focus-visible {
     background: var(--ink);
     color: var(--paper);
   }
 
-  .hover-paper:is(:hover, :focus-visible) {
+  .hover-paper:focus-visible {
     background: var(--paper);
     color: var(--ink);
+  }
+
+  @media (hover: hover) {
+    .hover-ink:hover {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .hover-paper:hover {
+      background: var(--paper);
+      color: var(--ink);
+    }
   }
 
   .brand {
@@ -890,9 +906,16 @@
       }
     }
 
-    &:is(:hover, :has(a:focus-visible)) {
+    &:has(a:focus-visible) {
       background: var(--ink);
       color: var(--paper);
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        background: var(--ink);
+        color: var(--paper);
+      }
     }
 
     &:has(a:focus-visible) {
@@ -1009,8 +1032,10 @@
       text-decoration-thickness: 1px;
       text-underline-offset: 0.2em;
 
-      &:hover {
-        text-decoration-thickness: 2px;
+      @media (hover: hover) {
+        &:hover {
+          text-decoration-thickness: 2px;
+        }
       }
     }
 
